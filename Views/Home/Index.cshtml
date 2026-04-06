@@ -1,0 +1,165 @@
+@model Group2Flight.Models.FlightViewModel
+
+@{
+    ViewData["Title"] = "Search Flights";
+    ViewBag.SelectionCount = Model.SelectionCount;
+}
+
+<h2>Search Flights</h2>
+
+<table>
+<tr>
+
+<td class="filter-panel">
+    <h3>Filter</h3>
+    <form asp-action="Index" method="post">
+
+        <div>
+            <label>From:</label><br />
+            <select name="ActiveFrom">
+                <option value="">-- Any --</option>
+                @foreach (var city in Model.FromCities)
+                {
+                    if (Model.ActiveFrom == city)
+                    {
+                        <option value="@city" selected="selected">@city</option>
+                    }
+                    else
+                    {
+                        <option value="@city">@city</option>
+                    }
+                }
+            </select>
+        </div>
+        <br />
+
+        <div>
+            <label>To:</label><br />
+            <select name="ActiveTo">
+                <option value="">-- Any --</option>
+                @foreach (var city in Model.ToCities)
+                {
+                    if (Model.ActiveTo == city)
+                    {
+                        <option value="@city" selected="selected">@city</option>
+                    }
+                    else
+                    {
+                        <option value="@city">@city</option>
+                    }
+                }
+            </select>
+        </div>
+        <br />
+
+        <div>
+            <label>Departure Date:</label><br />
+            <input type="text" name="ActiveDate" id="datePicker" class="date-input"
+                   value="@(string.IsNullOrEmpty(Model.ActiveDate) ? DateTime.Today.AddDays(1).ToString("MM/dd/yyyy") : Model.ActiveDate)"
+                   autocomplete="off" />
+        </div>
+        <br />
+
+        <div>
+            <label>Airline:</label><br />
+            <select name="ActiveAirline">
+                <option value="">-- Any --</option>
+                @foreach (var a in Model.Airlines)
+                {
+                    if (Model.ActiveAirline == a.Name)
+                    {
+                        <option value="@a.Name" selected="selected">@a.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@a.Name">@a.Name</option>
+                    }
+                }
+            </select>
+        </div>
+        <br />
+
+        <div>
+            <label>Cabin Type:</label><br />
+            <select name="ActiveCabin">
+                @if (string.IsNullOrEmpty(Model.ActiveCabin) || Model.ActiveCabin == "all")
+                {
+                    <option value="all" selected="selected">All</option>
+                }
+                else
+                {
+                    <option value="all">All</option>
+                }
+                @foreach (var cabin in Group2Flight.Models.FlightViewModel.CabinTypes)
+                {
+                    if (Model.ActiveCabin == cabin)
+                    {
+                        <option value="@cabin" selected="selected">@cabin</option>
+                    }
+                    else
+                    {
+                        <option value="@cabin">@cabin</option>
+                    }
+                }
+            </select>
+        </div>
+        <br />
+
+        <button type="submit">Search</button>
+    </form>
+</td>
+
+<td class="results-panel">
+    <h3>Results (@Model.Flights.Count() found)</h3>
+
+    @if (!Model.Flights.Any())
+    {
+        <p>No flights match your filters.</p>
+    }
+    else
+    {
+        <table border="1" cellpadding="6" cellspacing="0">
+            <tr>
+                <th>Airline</th>
+                <th>Flight</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Departs</th>
+                <th>Arrives</th>
+                <th>Cabin</th>
+                <th>Emission</th>
+                <th>Price</th>
+                <th></th>
+            </tr>
+            @foreach (var f in Model.Flights)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(f.Airline.ImageName))
+                        {
+                            <img src="~/images/@f.Airline.ImageName"
+                                 alt="@f.Airline.Name" height="30" />
+                        }
+                        @f.Airline.Name
+                    </td>
+                    <td>@f.FlightCode</td>
+                    <td>@f.From</td>
+                    <td>@f.To</td>
+                    <td>@f.Date.ToString("MM/dd/yyyy")</td>
+                    <td>@f.DepartureTime.ToString("hh:mm tt")</td>
+                    <td>@f.ArrivalTime.ToString("hh:mm tt")</td>
+                    <td>@f.CabinType</td>
+                    <td>@f.Emission kg</td>
+                    <td>$@f.Price.ToString("N2")</td>
+                    <td>
+                        <a asp-action="Detail" asp-route-id="@f.FlightId">Details</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</td>
+
+</tr>
+</table>

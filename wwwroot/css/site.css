@@ -1,0 +1,177 @@
+/* ── General ── */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+/* ── Header ── */
+header {
+    background-color: #003366;
+    color: white;
+    padding: 15px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+/* ── Nav ── */
+nav {
+    background-color: #004080;
+    padding: 10px 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    font-size: 0.95rem;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* ── Main content ── */
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 5px;
+}
+
+h3 {
+    color: #004080;
+}
+
+/* ── Filter panel ── */
+.filter-panel {
+    vertical-align: top;
+    width: 220px;
+    padding-right: 30px;
+}
+
+.filter-panel label {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.filter-panel select,
+.filter-panel input {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.date-input {
+    width: 180px;
+}
+
+/* ── Search button ── */
+.filter-panel button[type="submit"] {
+    background-color: #003366;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.filter-panel button[type="submit"]:hover {
+    background-color: #004080;
+}
+
+/* ── Results panel ── */
+.results-panel {
+    vertical-align: top;
+}
+
+/* ── Tables ── */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+table th {
+    background-color: #003366;
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+table tr:hover {
+    background-color: #f0f0f0;
+}
+
+/* ── Buttons ── */
+button[type="submit"] {
+    background-color: #003366;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #004080;
+}
+
+/* ── Links ── */
+a {
+    color: #003366;
+}
+
+a:hover {
+    color: #004080;
+}
+
+/* ── Confirmation message ── */
+.confirmation-msg {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px 15px;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* ── Already selected ── */
+.already-selected {
+    color: #155724;
+    font-weight: bold;
+}
+
+/* ── Inline form ── */
+.form-inline {
+    display: inline;
+}
+
+/* ── Footer ── */
+footer {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 30px;
+}

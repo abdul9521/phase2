@@ -1,0 +1,35 @@
+@model Group2Flight.Models.Flight
+@{
+    ViewData["Title"] = "Flight Detail";
+    bool isSelected    = (bool)(ViewBag.IsSelected ?? false);
+    ViewBag.SelectionCount = ViewBag.SelectionCount ?? 0;
+}
+
+<h2>Flight Detail</h2>
+
+<ul>
+    <li><strong>Flight Code:</strong> @Model.FlightCode</li>
+    <li><strong>Airline:</strong> @Model.Airline.Name</li>
+    <li><strong>From:</strong> @Model.From</li>
+    <li><strong>To:</strong> @Model.To</li>
+    <li><strong>Date:</strong> @Model.Date.ToString("MM/dd/yyyy")</li>
+    <li><strong>Departure Time:</strong> @Model.DepartureTime.ToString("hh:mm tt")</li>
+    <li><strong>Arrival Time:</strong> @Model.ArrivalTime.ToString("hh:mm tt")</li>
+    <li><strong>Cabin Type:</strong> @Model.CabinType</li>
+    <li><strong>Aircraft Type:</strong> @Model.AircraftType</li>
+    <li><strong>Emission:</strong> @Model.Emission kg</li>
+    <li><strong>Price:</strong> $@Model.Price.ToString("N2")</li>
+</ul>
+
+@if (isSelected)
+{
+    <p class="already-selected">This flight is already in your selections.</p>
+}
+
+<form asp-action="Select" asp-route-id="@Model.FlightId" method="post">
+    <a asp-action="Index">Back to Home</a>
+    @if (!isSelected)
+    {
+        <button type="submit">Select This Flight</button>
+    }
+</form>

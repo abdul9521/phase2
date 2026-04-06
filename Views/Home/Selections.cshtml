@@ -1,0 +1,62 @@
+@model IEnumerable<Group2Flight.Models.Flight>
+@{
+    ViewData["Title"] = "My Selections";
+    ViewBag.SelectionCount = Model.Count();
+}
+
+<h2>My Selections</h2>
+
+<a asp-action="Index">Back to Home</a> |
+<form asp-action="ClearSelections" method="post" class="form-inline">
+    <button type="submit" onclick="return confirm('Clear all selections?')">
+        Clear All
+    </button>
+</form>
+
+<br /><br />
+
+@if (!Model.Any())
+{
+    <p>No flights selected yet.</p>
+}
+else
+{
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Flight</th>
+            <th>Airline</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Date</th>
+            <th>Departs</th>
+            <th>Cabin</th>
+            <th>Price</th>
+            <th></th>
+        </tr>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.FlightCode</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(f.Airline.ImageName))
+                    {
+                        <img src="~/images/@f.Airline.ImageName"
+                             alt="@f.Airline.Name" height="25" />
+                    }
+                    @f.Airline.Name
+                </td>
+                <td>@f.From</td>
+                <td>@f.To</td>
+                <td>@f.Date.ToString("MM/dd/yyyy")</td>
+                <td>@f.DepartureTime.ToString("hh:mm tt")</td>
+                <td>@f.CabinType</td>
+                <td>$@f.Price.ToString("N2")</td>
+                <td>
+                    <form asp-action="CancelSelection" asp-route-id="@f.FlightId" method="post">
+                        <button type="submit">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+}

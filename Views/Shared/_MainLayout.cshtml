@@ -1,0 +1,44 @@
+@{
+    Layout = "_Layout";
+    string controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string action     = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var selCount      = (int)(ViewBag.SelectionCount ?? 0);
+}
+
+<nav>
+    <a asp-controller="Home" asp-action="Index"
+       class="@(controller == "Home" && action == "Index" ? "active" : "")">
+       Home
+    </a> |
+
+    <a asp-controller="Home" asp-action="Selections"
+       class="@(action == "Selections" ? "active" : "")">
+       Selections (@selCount)
+    </a> |
+
+    <a asp-controller="Home" asp-action="Privacy"
+       class="@(controller == "Home" && action == "Privacy" ? "active" : "")">
+       Privacy
+    </a> |
+
+    <a asp-area="Admin" asp-controller="Users" asp-action="Index">Admin</a> |
+
+    <a asp-area="Airlines" asp-controller="Flights" asp-action="Index">Airline</a>
+</nav>
+
+<hr />
+
+@* Show TempData message once  *@
+@if (TempData.Keys.Contains("message"))
+{
+    <p class="confirmation-msg">@TempData["message"]</p>
+}
+
+@RenderBody()
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<script src="~/js/site.js"></script>
+
+@await RenderSectionAsync("Scripts", required: false)

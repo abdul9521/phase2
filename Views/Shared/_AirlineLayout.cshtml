@@ -1,0 +1,21 @@
+@{
+    Layout = "_Layout";
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<nav>
+    <a asp-area="Airlines" asp-controller="Flights" asp-action="Index"
+       class="@(action == "Index" ? "active" : "")">
+       Manage Flights
+    </a> |
+    <a asp-area="" asp-controller="Home" asp-action="Index">View Site</a>
+</nav>
+
+<hr />
+
+@if (TempData.Keys.Contains("message"))
+{
+    <p class="confirmation-msg">@TempData["message"]</p>
+}
+
+@RenderBody()

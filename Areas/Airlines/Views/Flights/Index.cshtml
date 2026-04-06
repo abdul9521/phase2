@@ -1,0 +1,215 @@
+@model Group2Flight.Models.FlightViewModel
+@{
+    ViewData["Title"] = "Manage Flights";
+}
+
+<h2>Manage Flights</h2>
+
+@* Add Form *@
+@if (Model.EditingFlight == null)
+{
+    <h3>Add New Flight</h3>
+    <form asp-action="Add" method="post">
+        <div>
+            <label>Flight Code:</label>
+            <input type="text" name="FlightCode" required />
+        </div>
+        <div>
+            <label>Airline:</label>
+            <select name="AirlineId" required>
+                <option value="">-- Select --</option>
+                @foreach (var a in Model.Airlines)
+                {
+                    <option value="@a.AirlineId">@a.Name</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>From:</label>
+            <input type="text" name="From" required />
+        </div>
+        <div>
+            <label>To:</label>
+            <input type="text" name="To" required />
+        </div>
+        <div>
+            <label>Date:</label>
+            <input type="date" name="Date" required />
+        </div>
+        <div>
+            <label>Departure Time:</label>
+            <input type="time" name="DepartureTime" required />
+        </div>
+        <div>
+            <label>Arrival Time:</label>
+            <input type="time" name="ArrivalTime" required />
+        </div>
+        <div>
+            <label>Cabin Type:</label>
+            <select name="CabinType" required>
+                @foreach (var c in Group2Flight.Models.FlightViewModel.CabinTypes)
+                {
+                    <option value="@c">@c</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Aircraft Type:</label>
+            <select name="AircraftType" required>
+                @foreach (var a in Group2Flight.Models.FlightViewModel.AircraftTypes)
+                {
+                    <option value="@a">@a</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Emission (kg):</label>
+            <input type="number" name="Emission" min="0" required />
+        </div>
+        <div>
+            <label>Price ($):</label>
+            <input type="number" name="Price" step="0.01" min="0" required />
+        </div>
+        <br />
+        <button type="submit">Add Flight</button>
+    </form>
+}
+
+@* Edit Form *@
+@if (Model.EditingFlight != null)
+{
+    <h3>Edit Flight</h3>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" name="FlightId" value="@Model.EditingFlight.FlightId" />
+        <div>
+            <label>Flight Code:</label>
+            <input type="text" name="FlightCode" value="@Model.EditingFlight.FlightCode" required />
+        </div>
+        <div>
+            <label>Airline:</label>
+            <select name="AirlineId" required>
+                @foreach (var a in Model.Airlines)
+                {
+                    if (Model.EditingFlight.AirlineId == a.AirlineId)
+                    {
+                        <option value="@a.AirlineId" selected="selected">@a.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@a.AirlineId">@a.Name</option>
+                    }
+                }
+            </select>
+        </div>
+        <div>
+            <label>From:</label>
+            <input type="text" name="From" value="@Model.EditingFlight.From" required />
+        </div>
+        <div>
+            <label>To:</label>
+            <input type="text" name="To" value="@Model.EditingFlight.To" required />
+        </div>
+        <div>
+            <label>Date:</label>
+            <input type="date" name="Date"
+                   value="@Model.EditingFlight.Date.ToString("yyyy-MM-dd")" required />
+        </div>
+        <div>
+            <label>Departure Time:</label>
+            <input type="time" name="DepartureTime"
+                   value="@Model.EditingFlight.DepartureTime.ToString("HH:mm")" required />
+        </div>
+        <div>
+            <label>Arrival Time:</label>
+            <input type="time" name="ArrivalTime"
+                   value="@Model.EditingFlight.ArrivalTime.ToString("HH:mm")" required />
+        </div>
+        <div>
+            <label>Cabin Type:</label>
+            <select name="CabinType" required>
+                @foreach (var c in Group2Flight.Models.FlightViewModel.CabinTypes)
+                {
+                    if (Model.EditingFlight.CabinType == c)
+                    {
+                        <option value="@c" selected="selected">@c</option>
+                    }
+                    else
+                    {
+                        <option value="@c">@c</option>
+                    }
+                }
+            </select>
+        </div>
+        <div>
+            <label>Aircraft Type:</label>
+            <select name="AircraftType" required>
+                @foreach (var a in Group2Flight.Models.FlightViewModel.AircraftTypes)
+                {
+                    if (Model.EditingFlight.AircraftType == a)
+                    {
+                        <option value="@a" selected="selected">@a</option>
+                    }
+                    else
+                    {
+                        <option value="@a">@a</option>
+                    }
+                }
+            </select>
+        </div>
+        <div>
+            <label>Emission (kg):</label>
+            <input type="number" name="Emission" value="@Model.EditingFlight.Emission" min="0" required />
+        </div>
+        <div>
+            <label>Price ($):</label>
+            <input type="number" name="Price" step="0.01" value="@Model.EditingFlight.Price" min="0" required />
+        </div>
+        <br />
+        <button type="submit">Save Changes</button>
+        <a asp-action="Index">Cancel</a>
+    </form>
+}
+
+<hr />
+
+<h3>All Flights</h3>
+
+@if (!Model.Flights.Any())
+{
+    <p>No flights found.</p>
+}
+else
+{
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Code</th><th>Airline</th><th>From</th><th>To</th>
+            <th>Date</th><th>Departs</th><th>Arrives</th>
+            <th>Cabin</th><th>Aircraft</th><th>Emission</th><th>Price</th><th>Actions</th>
+        </tr>
+        @foreach (var flight in Model.Flights)
+        {
+            <tr>
+                <td>@flight.FlightCode</td>
+                <td>@flight.Airline.Name</td>
+                <td>@flight.From</td>
+                <td>@flight.To</td>
+                <td>@flight.Date.ToString("MM/dd/yyyy")</td>
+                <td>@flight.DepartureTime.ToString("hh:mm tt")</td>
+                <td>@flight.ArrivalTime.ToString("hh:mm tt")</td>
+                <td>@flight.CabinType</td>
+                <td>@flight.AircraftType</td>
+                <td>@flight.Emission kg</td>
+                <td>$@flight.Price.ToString("N2")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@flight.FlightId">Edit</a> |
+                    <form asp-action="Delete" asp-route-id="@flight.FlightId"
+                          method="post" class="form-inline">
+                        <button type="submit" onclick="return confirm('Delete this flight?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+}
